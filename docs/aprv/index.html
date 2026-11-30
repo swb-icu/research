@@ -1,12 +1,635 @@
-APRV Troubleshooting Guide
-Sandwell and West Birmingham ICU · Step-by-step bedside reference for airway pressure release ventilation
-Clinical decision-support aid for SWB ICU staff only. It does not replace senior medical judgement. Aligned to the RELEASE Domain Protocol V2.0 (13 Jun 2024). Verify against the currently approved protocol version and escalate early if concerned.
-← Back to RELEASE · Main landing page
-Need to know: Pick the problem you are dealing with. The guide asks one question at a time, shows the action, and records the path you took. Use the calculators at the bottom for T-high and tidal volume targets.
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>APRV Set-up and Management Guide - SWB ICU</title>
+<style>
+  :root{
+    --blue:#0b5394; --blue-dark:#073763; --green:#1e7e34; --green-bg:#e6f4ea;
+    --red:#a80000; --red-bg:#fbe8e8; --amber:#8a6100; --amber-bg:#fff6e0;
+    --border:#d5dbe3; --text:#1c2733; --muted:#5a6a7a; --bg:#f4f6f8;
+  }
+  *{box-sizing:border-box;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg); color:var(--text); margin:0; padding:0 0 60px 0;
+  }
+  header{background:var(--blue-dark); color:#fff; padding:24px;}
+  header h1{margin:0 0 4px 0; font-size:1.5rem;}
+  header p{margin:0; font-size:0.85rem; opacity:0.85;}
+  .disclaimer{
+    background:var(--amber-bg); border-bottom:1px solid #e0c46a; color:var(--amber);
+    padding:12px 24px; font-size:0.85rem; line-height:1.4;
+  }
+  .wrap{max-width:840px; margin:0 auto; padding:24px;}
+  .back{display:inline-block; margin-bottom:16px; color:var(--blue); font-size:0.85rem; text-decoration:none; font-weight:600; cursor:pointer; background:none; border:none; padding:0;}
+  .back:hover{text-decoration:underline;}
+  .card{background:#fff; border:1px solid var(--border); border-radius:8px; padding:20px 24px; margin-bottom:18px;}
+  .card h2{font-size:1.05rem; margin:0 0 4px 0; color:var(--blue-dark);}
+  .card .sub{color:var(--muted); font-size:0.82rem; margin:0 0 14px 0;}
+  .card p{font-size:0.9rem; line-height:1.6; margin:0 0 8px 0;}
+  .badge{
+    display:inline-block; font-size:0.7rem; font-weight:700; letter-spacing:0.03em;
+    text-transform:uppercase; padding:2px 9px; border-radius:10px; background:var(--green-bg); color:var(--green);
+  }
+  .badge.blue{background:#e8f0fa; color:var(--blue);}
+  .badge.amber{background:var(--amber-bg); color:var(--amber);}
+  .need-to-know{
+    font-size:0.92rem; line-height:1.5; margin:0 0 12px 0; padding:10px 14px;
+    background:#eef4fa; border-left:3px solid var(--blue); border-radius:4px;
+  }
+  .step-banner{font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--blue); margin:0 0 12px 4px;}
 
-SWB LOCAL STEP marks steps that reflect SWB ICU practice and may differ in other units.
-CALCULATORS
-Bedside calculators
-Work offline in the page. Nothing you type is stored or sent anywhere.
+  button{background:var(--blue); color:#fff; border:none; border-radius:6px; padding:9px 18px; font-size:0.85rem; font-weight:600; cursor:pointer; font-family:inherit;}
+  button:hover{background:var(--blue-dark);}
+  button.secondary{background:#fff; color:var(--blue); border:1px solid var(--blue);}
+  button.secondary:hover{background:#f0f5fa;}
+  button:disabled{opacity:0.4; cursor:not-allowed;}
+  .btn-row{display:flex; flex-wrap:wrap; gap:10px; margin-top:10px;}
+  .yn-toggle{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;}
+  .yn-toggle button{
+    flex:1 1 140px; background:#fff; color:var(--blue); border:1px solid var(--blue);
+    border-radius:6px; padding:12px 14px; font-size:0.92rem; font-weight:600;
+  }
+  .yn-toggle button:hover{background:var(--blue); color:#fff;}
 
-Built from the SWB ICU APRV flowcharts and amended to match RELEASE Domain Protocol V2.0 (13 Jun 2024). Local team reference aid, not a substitute for the trial protocol, local ventilation guidance or senior medical review. Verify against the currently approved versions before use. Report any suspected discrepancy to the local ICU research team.
+  /* Protocol list (home) */
+  .protocol-card{display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap;}
+  .protocol-card .info{flex:1 1 360px;}
+  .protocol-card h2{margin:6px 0 2px 0;}
+  .protocol-card p{margin:0; color:var(--muted); font-size:0.85rem;}
+
+  /* Step cards */
+  .card.action{border-color:var(--green); background:var(--green-bg);}
+  .card.decision{border-color:#bcd4ec; background:#fff;}
+  .card.alert{border:2px solid var(--red); background:var(--red-bg); color:#5c0000;}
+  .card.complete{border:2px solid var(--green); background:var(--green-bg); color:#0d3d1a;}
+  .step-label{font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); margin:0 0 6px 0; display:block;}
+  .card.alert .step-label{color:var(--red);}
+  .card.action .step-label, .card.complete .step-label{color:var(--green);}
+  .step-text{font-size:1.1rem; font-weight:700; margin:0 0 8px 0; line-height:1.4;}
+  .step-details{font-size:0.9rem; line-height:1.55;}
+  .step-details ul{margin:6px 0 0 0; padding-left:20px;}
+  .step-details li{margin-bottom:5px;}
+  .step-details code{background:rgba(7,55,99,0.08); padding:1px 6px; border-radius:4px; font-size:0.88em;}
+  .goals{margin:0 0 14px 0; padding:10px 14px; background:#eef4fa; border-left:3px solid var(--blue); border-radius:4px; font-size:0.85rem;}
+  .card.alert .goals{background:#fff;}
+
+  /* Path */
+  .path-list{list-style:none; margin:0; padding:0; font-size:0.85rem;}
+  .path-list li{padding:7px 0; border-bottom:1px solid #eef1f4; color:var(--muted);}
+  .path-list li:last-child{border-bottom:none;}
+  .path-list li strong{color:var(--text);}
+
+  /* Calculators */
+  .row{display:flex; flex-wrap:wrap; gap:16px; margin-bottom:12px;}
+  .field{flex:1 1 150px; min-width:130px;}
+  .field label{display:block; font-size:0.82rem; font-weight:600; margin-bottom:4px;}
+  .field .hint{display:block; font-weight:400; color:var(--muted); font-size:0.75rem; margin-top:2px;}
+  input[type=number], select{
+    width:100%; padding:8px 10px; border:1px solid var(--border); border-radius:5px;
+    font-size:0.9rem; background:#fbfcfd; font-family:inherit;
+  }
+  input[type=number]:focus, select:focus{outline:2px solid var(--blue); outline-offset:1px;}
+  .calc{margin-top:14px; background:#fff; border:1px solid var(--border); border-radius:8px; padding:16px 18px; color:var(--text);}
+  .calc h3{margin:0 0 4px 0; font-size:0.95rem; color:var(--blue-dark);}
+  .calc .sub{margin-bottom:12px;}
+  .calc-result{margin-top:4px; padding:12px 14px; background:#f4f6f8; border:1px solid var(--border); border-radius:6px; font-size:0.85rem; line-height:1.6;}
+  .calc-result .big{font-size:1.3rem; font-weight:700; color:var(--blue-dark);}
+  .calc-result .warn{color:var(--amber); font-weight:600;}
+
+  footer{max-width:840px; margin:20px auto 0 auto; padding:0 24px; color:var(--muted); font-size:0.75rem; line-height:1.5;}
+  .ref{margin-top:12px; font-size:0.75rem; color:var(--muted); line-height:1.5;}
+  .ref .badge{margin-right:4px;}
+  details.basis{font-size:0.88rem; line-height:1.55;}
+  details.basis summary{cursor:pointer; font-weight:600; color:var(--blue-dark);}
+  details.basis ul{margin:8px 0 0 0; padding-left:20px;}
+  details.basis li{margin-bottom:6px;}
+  .calc.patient{margin:0 0 18px 0; border:2px solid var(--blue);}
+  .mlv{color:var(--blue-dark); white-space:nowrap;}
+  .card.alert .mlv, .card.action .mlv, .card.complete .mlv{color:inherit;}
+  .vt-note{margin-top:10px; font-size:0.8rem; color:var(--amber); background:var(--amber-bg); border:1px solid #e0c46a; border-radius:5px; padding:6px 10px;}
+  .sticky-nav{position:sticky; top:0; z-index:5; background:var(--bg); padding:8px 0 6px 0; margin:-8px 0 6px 0;}
+  .sticky-nav .back{margin-bottom:0; font-size:0.9rem;}
+  .hidden{display:none !important;}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>APRV Set-up and Management Guide</h1>
+  <p>Sandwell and West Birmingham ICU &middot; Step-by-step bedside reference for airway pressure release ventilation</p>
+</header>
+
+<div class="disclaimer">
+  <strong>Clinical decision-support aid for SWB ICU staff only.</strong> It does not replace senior medical judgement. Aligned to the RELEASE Domain Protocol V2.0 (13 Jun 2024). Verify against the currently approved protocol version and escalate early if concerned.
+</div>
+
+<div class="wrap">
+
+  <!-- HOME VIEW -->
+  <div id="homeView">
+    <a class="back" href="../release/">&larr; Back to RELEASE</a> &middot; <a class="back" href="../">Main landing page</a>
+    <div class="need-to-know"><strong>Need to know:</strong> Pick the problem you are dealing with. The guide asks one question at a time, shows the action, and records the path you took. Use the calculators at the bottom for T-high and tidal volume targets.</div>
+    <div id="protocolList"></div>
+
+    <div class="card">
+      <p style="margin:0;"><span class="badge amber">SWB local step</span> marks steps that reflect SWB ICU practice and may differ in other units.</p>
+    </div>
+
+    <div class="step-banner" style="margin-top:24px;">Calculators</div>
+    <div class="card">
+      <h2>Bedside calculators</h2>
+      <p class="sub">Work offline in the page. Nothing you type is stored or sent anywhere.</p>
+      <div id="homeCalcs"></div>
+    </div>
+  </div>
+
+  <!-- PROTOCOL VIEW -->
+  <div id="protocolView" class="hidden">
+    <div class="sticky-nav"><button class="back" id="backAll" type="button">&larr; Main menu (all protocols)</button></div>
+    <div id="patientBox" class="hidden"></div>
+    <div class="step-banner" id="stepBanner"></div>
+    <div id="stepArea"></div>
+    <div class="btn-row" id="navRow" style="margin-bottom:18px;">
+      <button class="secondary" id="stepBack" type="button">&larr; Previous step</button>
+      <button class="secondary" id="restartBtn" type="button">Restart this protocol</button>
+    </div>
+    <div class="card hidden" id="pathCard">
+      <h2>Path taken</h2>
+      <p class="sub">Your answers so far in this protocol.</p>
+      <ul class="path-list" id="pathList"></ul>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  Built from the SWB ICU APRV flowcharts and amended to match RELEASE Domain Protocol V2.0 (13 Jun 2024). Local team reference aid, not a substitute for the trial protocol, local ventilation guidance or senior medical review. Verify against the currently approved versions before use. Report any suspected discrepancy to the local ICU research team.
+</footer>
+
+<script>
+/* ---------- Content ---------- */
+/* ref = protocol section; local = step added by SWB, not specified in RELEASE protocol V2.0 */
+var P = {
+  transition: {
+    tag: "Setup", badge: "blue", title: "Transition to APRV", vt: true,
+    blurb: "Set up APRV from PRVC (SIMV).",
+    start: "s0",
+    steps: {
+      s0: {type:"action", label:"Before transition", text:"Assess intravascular status and preload dependency.",
+        details:"<p>Transition can cause transient hypotension, often from unrecognised hypovolaemia. Optimise volume status first. Starting from a lower P-high with cautious up-titration usually limits the size and duration of any fall in blood pressure.</p>",
+        choices:[{t:"Next: mode and P-high", n:"s1"}]},
+      s1: {type:"action", label:"Mode and P-high", text:"Select PC APRV mode and set P-high equal to the peak inspiratory pressure.",
+        details:"<p>The patient is on PRVC (SIMV), a dual-targeted mode, so P-high is set from the <strong>peak</strong> pressure.</p><p>P-high above 30 cmH&#8322;O may be needed with a high body mass or increased chest wall elastance.</p>",
+        choices:[{t:"Next: P-low", n:"s2"}]},
+      s2: {type:"action", label:"P-low", text:"Set P-low at 0 cmH₂O.",
+        details:"<p>A P-low above 0 can raise PCO&#8322; and impairs secretion removal.</p>",
+        choices:[{t:"Next: T-high", n:"s3"}]},
+      s3: {type:"action", label:"T-high", text:"Set T-high from the respiratory rate before transition.",
+        details:"<p><code>T-high = (60 / RR) - T-low</code>, using the initial T-low of 0.5 s (SWB: use the mandatory set RR).</p><p>Example: RR 26 gives 2.3 s, minus 0.5 s, so T-high 1.8 s. A T-high below 4 s is often needed at first to keep minute ventilation close to the previous mode.</p>",
+        calc:"thigh",
+        choices:[{t:"Next: T-low and additional settings", n:"s4"}]},
+      s4: {type:"action", label:"T-low and APRV menu", text:"Open the APRV menu, go to Additional Settings and configure:",
+        details:"<ul><li>Turn <strong>Auto release ON</strong></li><li>Set <strong>T-low MAX</strong> at <strong>1.0 s</strong></li><li>Set <strong>Exp Term PEFR</strong> at <strong>75%</strong></li><li>Confirm <strong>ATC</strong> (automatic tube compensation) is <strong>ON</strong></li></ul><p>These ventilator settings aim for a T-low long enough that expiratory flow ends at 75% of peak expiratory flow (initial T-low 0.4 to 0.6 s, so 0.5 s). If your ventilator has no auto release, use the freeze waveform function over 1 to 3 breaths and adjust T-low to reach 75%.</p>",
+        local:true,
+        choices:[{t:"Activate APRV mode", n:"s5"}]},
+      s5: {type:"action", label:"After activation", text:"Check Vt and minute ventilation, then sedation.",
+        details:"<ul><li>Vt typically falls below 6 mL/kg[[vt::6]] after transition, lowering minute ventilation. If so, <strong>decrease T-high</strong> to match or exceed the previous minute ventilation.</li><li><strong>Do not increase T-low</strong> to raise minute ventilation, unless expiratory flow is above 75% of peak (T-low not yet optimised). It reduces alveolar stability.</li><li>If Vt is below 3 mL/kg[[vt::3]], increase P-high, or increase P-high and decrease T-high together.</li><li>Sedation and neuromuscular blockade need no change before or during transition. Afterwards, optimise analgesia and sedate to the RASS target (e.g. -2 to 0).</li></ul>",
+        choices:[{t:"Next: ABG at 1 hour", n:"s6"}]},
+      s6: {type:"complete", label:"APRV active", text:"Check an ABG 1 hour after transition and follow the T-high optimisation protocol.",
+        choices:[], next:"optimisation", nextText:"Go to T-high optimisation"}
+    }
+  },
+
+  optimisation: {
+    tag: "1 hour post transition", badge: "blue", title: "T-high optimisation", vt: true,
+    blurb: "ABG-guided titration of P-high and T-high.",
+    start: "s1",
+    steps: {
+      s1: {type:"action", label:"Assessment", text:"One hour after transition (or after the last change): check ABG and release Vt.",
+        goals:"<strong>Targets:</strong> pH 7.20 to 7.45 &middot; Vt above 4 and below 10 mL/kg PBW[[vt:4:10]] &middot; T-high 4 to 6 s",
+        details:"<p>Review every 1 to 2 hours; the first check is at 1 hour.</p>",
+        choices:[{t:"Evaluate ABG and Vt", n:"q1"}]},
+      q1: {type:"decision", label:"Decision", text:"Is pH 7.20 to 7.45 AND Vt 4 to below 10 mL/kg PBW[[vt:4:10]]?",
+        choices:[{t:"Yes", n:"q2"},{t:"No", n:"q3"}]},
+      q2: {type:"decision", label:"Decision", text:"What is the current T-high?",
+        choices:[{t:"4 to 6 s", n:"e_maint"},{t:"Below 4 s", n:"a_inc1"},{t:"Above 6 s", n:"e_maint2"}]},
+      a_inc1: {type:"action", label:"Action", text:"Increase T-high by 0.5 s.",
+        details:"<p>Steps of 0.5 to 1.0 s every 1 to 2 hours until T-high is 4 to 6 s. Wait 1 hour, then check ABG again.</p>",
+        choices:[{t:"1 hour elapsed: re-check ABG", n:"s1"}]},
+      e_maint: {type:"complete", label:"Maintenance phase", text:"Continue in this maintenance phase.",
+        details:"<ul><li>Aim for pH 7.20 to 7.45 and Vt 4 to below 10 mL/kg PBW[[vt:4:10]].</li><li>Titrate FiO&#8322; down to 0.40 while keeping SpO&#8322; 92 to 95%.</li><li>Introduce spontaneous breathing by weaning analgosedation once work of breathing is low (assess with P0.1 and f/Vt).</li></ul>",
+        choices:[]},
+      e_maint2: {type:"complete", label:"Maintenance phase", text:"T-high is already above 6 s. Do not increase it further. Continue to monitor.",
+        details:"<p>Targets are unchanged. If the patient is improving, move to the weaning protocol when criteria are met.</p>",
+        local:true, choices:[]},
+      q3: {type:"decision", label:"Decision", text:"Is Vt below 4 mL/kg PBW[[vt::4]]?",
+        details:"<p>Check Vt first. If Vt is low, raising P-high is the main treatment and it also helps CO&#8322; clearance.</p>",
+        choices:[{t:"Yes", sw:"low_vt"},{t:"No", n:"q4"}]},
+      q4: {type:"decision", label:"Decision", text:"Is Vt 10 mL/kg PBW or more[[vt:10:]]?",
+        choices:[{t:"Yes", n:"a_dec"},{t:"No", n:"q5"}]},
+      a_dec: {type:"action", label:"Action", text:"Decrease P-high by 1 to 2 cmH₂O.",
+        details:"<p>Re-check Vt (and ABG if due).</p>", choices:[{t:"Re-check", n:"s1"}]},
+      q5: {type:"decision", label:"Decision", text:"Is pH below 7.20?",
+        choices:[{t:"Yes", sw:"low_ph"},{t:"No (pH above 7.45)", n:"q6"}]},
+      q6: {type:"decision", label:"Decision", text:"pH is above 7.45 with Vt in range. Is T-high below 6 s?",
+        details:"<p>A longer T-high lowers the release rate and minute ventilation.</p>",
+        local:true,
+        choices:[{t:"Yes", n:"a_inc2"},{t:"No", n:"e_med"}]},
+      a_inc2: {type:"action", label:"Action", text:"Increase T-high by 0.5 s.",
+        details:"<p>Wait 1 hour, then check ABG again.</p>", choices:[{t:"1 hour elapsed: re-check ABG", n:"s1"}]},
+      e_med: {type:"alert", label:"Alert", text:"Medical review required.",
+        details:"<p>pH is above 7.45 and T-high is already 6 s or more.</p>", choices:[]}
+    }
+  },
+
+  hypotension: {
+    tag: "Management", badge: "amber", title: "Management of hypotension",
+    blurb: "MAP below target on APRV: volume status first, then P-high.",
+    start: "s1",
+    steps: {
+      s1: {type:"action", label:"Initial management", text:"Treat the underlying problem (e.g. sepsis, hypovolaemia), optimise volume status, and confirm target MAP with the medical team.",
+        details:"<p>Example target: MAP 60 to 65 mmHg. Ensure optimal volume status. A lower P-high with cautious up-titration helps limit hypotension on APRV.</p>",
+        choices:[{t:"Assess MAP", n:"q1"}]},
+      q1: {type:"decision", label:"Decision", text:"Is MAP at target?",
+        choices:[{t:"Yes", n:"e_ok"},{t:"No", n:"a1"}]},
+      a1: {type:"action", label:"APRV change 1", text:"Consider APRV parameter changes: decrease P-high by 2 cmH\u2082O.",
+        details:"<p>P-high is the first lever. The usual SWB step is 2 cmH&#8322;O.</p>",
+        local:true,
+        choices:[{t:"Re-evaluate MAP", n:"q2"}]},
+      q2: {type:"decision", label:"Decision", text:"Is MAP at target after the P-high adjustment?",
+        choices:[{t:"Yes", n:"e_ok"},{t:"No", n:"a2"}]},
+      a2: {type:"action", label:"APRV change 2", text:"Decrease T-high by 1 second.",
+        details:"<p>Minimum T-high 1.5 s.</p>",
+        local:true,
+        choices:[{t:"Re-evaluate MAP", n:"q3"},{t:"T-high already 1.5 s", n:"e_med"}]},
+      q3: {type:"decision", label:"Decision", text:"Re-evaluate MAP after the T-high adjustment. Is MAP at target?",
+        choices:[{t:"At target (Yes)", n:"e_ok"},{t:"Not at target (No)", n:"e_med"}]},
+      e_ok: {type:"complete", label:"Target achieved", text:"Continue monitoring.",
+        details:"<p>Lowering P-high or T-high can reduce oxygenation and Vt, so keep both under review as part of routine monitoring.</p>", choices:[]},
+      e_med: {type:"alert", label:"Alert", text:"Seek further medical advice / intervention.", choices:[]}
+    }
+  },
+
+  hypoxaemia: {
+    tag: "Management", badge: "amber", title: "Management of hypoxaemia",
+    blurb: "Inadequate oxygenation: FiO₂, exclusions, proning, recruitment.",
+    start: "s1",
+    steps: {
+      s1: {type:"action", label:"Immediate response", text:"Inadequate oxygenation: increase FiO₂.",
+        details:"<p>Exclude mechanical or anatomical problems:</p><ul><li>Malpositioned ETT</li><li>Pneumothorax</li><li>Pleural effusion</li></ul><p>Trigger for P-high changes: SpO&#8322; 90% or below despite FiO&#8322; of 0.60 or more.</p>",
+        choices:[{t:"Next: proning and recruitment", n:"s2"}]},
+      s2: {type:"action", label:"Proning", text:"Consider PRONING if PaO₂/FiO₂ ratio < 20 kPa.",
+        details:"<p>Proning and neuromuscular blockade infusion can be used in either trial arm, as standard care. If the patient is a RELEASE participant, tell the research team so these are recorded in the CRF (case report form).</p>",
+        choices:[{t:"Next: optimise recruitment", n:"s3"}]},
+      s3: {type:"action", label:"Recruitment sequence", text:"Optimise recruitment, monitoring haemodynamic status:",
+        details:"<ul><li>Increase <strong>P-high</strong> by <strong>2 cmH&#8322;O</strong> every <strong>15 to 30 minutes</strong> (maximum <strong>35 cmH&#8322;O</strong>).</li><li>Increase <strong>T-high</strong> by <strong>0.5 to 1.0 s</strong> every <strong>15 to 30 minutes</strong> (maximum <strong>6 s</strong>).</li><li>When recruitment is optimised, titrate FiO&#8322; down to the <strong>lowest possible</strong> (aim 0.40 with SpO&#8322; 92 to 95%).</li></ul>",
+        local:true,
+        choices:[{t:"Re-assess oxygenation", n:"q1"}]},
+      q1: {type:"decision", label:"Decision", text:"Does oxygenation remain inadequate?",
+        choices:[{t:"Yes (remains inadequate)", n:"e_med"},{t:"No (improved)", n:"e_ok"}]},
+      e_ok: {type:"complete", label:"Improved", text:"Continue monitoring and maintain the lowest possible FiO₂.", choices:[]},
+      e_med: {type:"alert", label:"Alert", text:"Seek medical help. Assess suitability for ECMO referral.",
+        details:"<p>Neuromuscular blockade infusion may also be considered. If the patient is a RELEASE participant, tell the research team so these are recorded in the CRF (case report form).</p>",
+        choices:[]}
+    }
+  },
+
+  low_ph: {
+    tag: "Management", badge: "amber", title: "Management of low pH (< 7.2)", vt: true,
+    blurb: "Worsening hypercapnia on APRV, guided by release Vt.",
+    start: "q1",
+    steps: {
+      q1: {type:"decision", label:"Decision", text:"Is pH < 7.0?",
+        choices:[{t:"Yes (pH < 7.0)", n:"e_early"},{t:"No (pH 7.0 to 7.19)", n:"s2"}]},
+      e_early: {type:"alert", label:"Alert", text:"Early medical review required.", choices:[]},
+      s2: {type:"action", label:"First: exclude a mechanical cause", text:"Before changing settings:",
+        details:"<ul><li>Check patency of the ETT and ventilator circuit.</li><li>Review the ventilation flow curve and ensure there is no obstruction.</li><li>Suction the patient if needed.</li><li>Avoid over-sedation: encourage spontaneous breathing.</li></ul>",
+        choices:[{t:"No obstruction: next", n:"qv"}]},
+      qv: {type:"decision", label:"Decision", text:"What is the Vt of release breaths (mL/kg PBW)?",
+        details:"<p>Two levers are available: increase P-high or reduce T-high. The order below is guided by release Vt.</p><ul><li>Low Vt: the release breath is too small, so raise P-high.</li><li>Adequate Vt but pH still low: minute ventilation is too low, so shorten T-high for more release breaths.</li></ul><p>Do not lengthen T-low just to lower PaCO&#8322;.</p>",
+        local:true,
+        choices:[{t:"Below 3 mL/kg[[vt::3]]", n:"a_both"},{t:"3 to below 4 mL/kg[[vt:3:4]]", n:"a_p1"},{t:"4 mL/kg or above[[vt:4:]]", n:"a_t1"}]},
+      a_both: {type:"action", label:"Action", text:"Increase P-high by 2 cmH₂O AND decrease T-high by 0.5 to 1 s together.",
+        details:"<p>P-high maximum 35 cmH&#8322;O. Do not reduce T-high below 1.5 s. Monitor haemodynamic status. Re-check ABG after 30 minutes.</p>",
+        choices:[{t:"Re-check pH", n:"qb"}]},
+      qb: {type:"decision", label:"Decision", text:"Is pH 7.2 or above now?",
+        choices:[{t:"Yes", n:"e_mon"},{t:"No", n:"e_med"}]},
+      a_p1: {type:"action", label:"Action", text:"Increase P-high by 2 cmH₂O every 30 minutes (maximum 35 cmH₂O).",
+        details:"<p>Monitor haemodynamic status. Re-check ABG after the change.</p>",
+        choices:[{t:"Re-check pH", n:"qp"}]},
+      qp: {type:"decision", label:"Decision", text:"Is pH 7.2 or above now?",
+        choices:[{t:"Yes", n:"e_mon"},{t:"No", n:"a_t2"},{t:"No, and P-high already 35", n:"e_med"}]},
+      a_t2: {type:"action", label:"Action", text:"Decrease T-high by 0.5 to 1 s to increase the number of release breaths.",
+        details:"<p>Minimum T-high 1.5 s. Re-check ABG after 30 minutes.</p>", choices:[{t:"Re-check pH", n:"q2"},{t:"T-high already 1.5 s", n:"e_med"}]},
+      a_t1: {type:"action", label:"Action", text:"Decrease T-high by 0.5 to 1 s to increase the number of release breaths.",
+        details:"<p>This raises minute ventilation. Minimum T-high 1.5 s. Re-check ABG after 30 minutes.</p>",
+        choices:[{t:"Re-check pH", n:"qt"},{t:"T-high already 1.5 s", n:"a_p2"}]},
+      qt: {type:"decision", label:"Decision", text:"Is pH 7.2 or above now?",
+        choices:[{t:"Yes", n:"e_mon"},{t:"No", n:"a_p2"}]},
+      a_p2: {type:"action", label:"Action", text:"Increase P-high by 2 cmH₂O every 30 minutes (maximum 35 cmH₂O).",
+        details:"<p>Monitor haemodynamic status. If P-high is already 35 cmH&#8322;O, go straight to medical review.</p>",
+        choices:[{t:"Re-check pH", n:"q2"},{t:"P-high already 35", n:"e_med"}]},
+      q2: {type:"decision", label:"Decision", text:"Is pH 7.2 or above now?",
+        choices:[{t:"Yes", n:"e_mon"},{t:"No", n:"e_med"}]},
+      e_mon: {type:"complete", label:"Improved", text:"Monitor.",
+        details:"<p>Shortening T-high can reduce recruitment and oxygenation, so keep oxygenation under review as part of routine monitoring.</p>", choices:[]},
+      e_med: {type:"alert", label:"Alert", text:"Medical review required.",
+        details:"<p><strong>For the reviewing doctor:</strong> both levers have been used. Consider whether recruitment has been lost (a shorter T-high lowers mean airway pressure) and whether T-low is set to end expiration at 75% of peak flow. Do not lengthen T-low solely to lower PaCO&#8322;. Permissive hypercapnia may be acceptable if tolerated.</p>",
+        local:true, choices:[]}
+    }
+  },
+
+  low_vt: {
+    tag: "Management", badge: "amber", title: "Management of low tidal volume", vt: true,
+    blurb: "Release Vt outside 4 to below 10 mL/kg PBW.",
+    start: "q1",
+    steps: {
+      q1: {type:"decision", label:"Decision", text:"What is the tidal volume (Vt) of release breaths?",
+        details:"<p>Target: above 4 and below 10 mL/kg PBW.</p>", choices:[{t:"Below 4 mL/kg[[vt::4]]", n:"a1"},{t:"4 to below 10 mL/kg[[vt:4:10]]", n:"e_ok"},{t:"10 mL/kg or above[[vt:10:]]", n:"a_dec"}]},
+      a_dec: {type:"action", label:"Action", text:"Decrease P-high by 1 to 2 cmH₂O.",
+        details:"<p>Re-check Vt.</p>", choices:[{t:"Re-check Vt", n:"q1"}]},
+      a1: {type:"action", label:"Action", text:"Increase P-high by 2 cmH₂O every 30 minutes (maximum 35 cmH₂O), until Vt is 4 mL/kg or more[[vt:4:]], then re-assess.",
+        details:"<p>Monitor haemodynamic status.</p>", choices:[{t:"Re-assess Vt", n:"q2"}]},
+      q2: {type:"decision", label:"Decision", text:"Is Vt < 3 mL/kg PBW[[vt::3]] after the P-high adjustment?",
+        choices:[{t:"Yes (< 3 mL/kg)", n:"a2"},{t:"No", n:"q2a"}]},
+      q2a: {type:"decision", label:"Decision", text:"Is Vt 4 to below 10 mL/kg PBW[[vt:4:10]] after the P-high adjustment?",
+        choices:[{t:"Yes", n:"e_ok"},{t:"No", n:"e_med"}]},
+      a2: {type:"action", label:"Action", text:"Decrease T-high by 0.5 to 1 s.",
+        details:"<p>If Vt is below 3 mL/kg, consider increasing P-high, or P-high combined with a lower T-high. Minimum T-high 1.5 s.</p>",
+        choices:[{t:"Re-assess Vt", n:"q3"},{t:"T-high already 1.5 s", n:"e_med"}]},
+      q3: {type:"decision", label:"Decision", text:"Is Vt still < 3 mL/kg PBW[[vt::3]]?",
+        choices:[{t:"Yes (< 3 mL/kg)", n:"a3"},{t:"No", n:"q3a"}]},
+      q3a: {type:"decision", label:"Decision", text:"Is Vt 4 to below 10 mL/kg PBW[[vt:4:10]] after the T-high decrease?",
+        choices:[{t:"Yes", n:"e_ok"},{t:"No", n:"e_med"}]},
+      a3: {type:"action", label:"Action", text:"Decrease T-high by 0.5 to 1 s (second decrease).",
+        details:"<p>Minimum T-high 1.5 s.</p>", choices:[{t:"Re-assess Vt", n:"q4"},{t:"T-high already 1.5 s", n:"e_med"}]},
+      q4: {type:"decision", label:"Decision", text:"Is Vt 4 to below 10 mL/kg PBW[[vt:4:10]] after the second T-high decrease?",
+        choices:[{t:"Yes", n:"e_ok"},{t:"No", n:"e_med"}]},
+      e_ok: {type:"complete", label:"Target achieved", text:"Vt in target range. Monitor.", choices:[]},
+      e_med: {type:"alert", label:"Alert", text:"Medical review required.", choices:[]}
+    }
+  },
+
+  weaning: {
+    tag: "Liberation", badge: "", title: "Weaning from APRV",
+    blurb: "Stepwise P-high and T-high weaning, CPAP and extubation checks.",
+    start: "q1",
+    steps: {
+      q1: {type:"decision", label:"Entry criteria", text:"Are ALL of these met: FiO₂ ≤ 0.40, SpO₂ 92 to 95%, and spontaneous breathing sustained at a comfortable rate (10 to 30 per minute)?",
+        details:"<p>Weaning does not involve switching to pressure support. Participants continue on APRV until extubation, to maximise the APRV dose.</p>",
+        choices:[{t:"Yes", n:"s2"},{t:"No", n:"a_hold"}]},
+      a_hold: {type:"action", label:"Action", text:"Maintain APRV settings.",
+        details:"<p>Optimise sedation to promote spontaneous breathing. Re-assess later.</p>", choices:[{t:"Criteria now met", n:"s2"}]},
+      s2: {type:"action", label:"Weaning cycle", text:"Change parameters in these steps, as tolerated:",
+        details:"<ul><li><strong>Increase T-high</strong> by <strong>0.5 to 1 s</strong>, until T-high is above 6 s</li><li><strong>Decrease P-high</strong> by <strong>2 cmH&#8322;O</strong>, down to 15 cmH&#8322;O and on to 10 to 12 cmH&#8322;O</li></ul><p>Monitor for desaturation, increased work of breathing and tachypnoea. Suggested interval: every 1 to 2 hours (SWB interval, as tolerated).</p>",
+        choices:[{t:"Reassess tolerance", n:"q2"}]},
+      q2: {type:"decision", label:"Decision", text:"Reassess: is the change tolerated (no desaturation, no increased work of breathing, no tachypnoea)?",
+        choices:[{t:"Yes", n:"q3"},{t:"No", n:"a_stop"}]},
+      a_stop: {type:"action", label:"Not tolerated", text:"Stop weaning. Increase back to the last tolerated settings.",
+        details:"<p>Wait 1 hour, then re-attempt the weaning cycle (SWB local interval).</p>",
+        local:true, choices:[{t:"1 hour elapsed: re-attempt", n:"s2"}]},
+      q3: {type:"decision", label:"Decision", text:"Has P-high reached 10 to 12 cmH₂O, with T-high above 6 s?",
+        choices:[{t:"Yes", n:"a_cpap"},{t:"No: continue weaning", n:"s2"}]},
+      a_cpap: {type:"action", label:"Change to CPAP", text:"Change the ventilator to CPAP 10 to 12 cmH₂O with pressure support 0 cmH₂O.",
+        details:"<ul><li>Select <strong>Spont/CPAP</strong> mode</li><li>Set <strong>CPAP/PEEP 10 to 12 cmH&#8322;O</strong></li><li>Set <strong>Pressure support 0 cmH&#8322;O</strong></li></ul><p>Then carry out checks for extubation and request medical review.</p>",
+        choices:[{t:"Checks and review done: decide on extubation", n:"q4"}]},
+      q4: {type:"decision", label:"Decision", text:"Confirm extubation?",
+        choices:[{t:"Yes", n:"e_ext"},{t:"No", n:"e_cpap"}]},
+      e_ext: {type:"complete", label:"Complete", text:"Extubate.", choices:[]},
+      e_cpap: {type:"complete", label:"Hold", text:"Maintain CPAP settings and re-evaluate with the medical team.",
+        local:true, choices:[]}
+    }
+  }
+};
+
+/* ---------- Calculators ---------- */
+function el(tag, attrs, html){
+  var e = document.createElement(tag);
+  if(attrs){ for(var k in attrs){ e.setAttribute(k, attrs[k]); } }
+  if(html !== undefined) e.innerHTML = html;
+  return e;
+}
+
+var calcCounter = 0;
+function buildThighCalc(){
+  var id = "c" + (++calcCounter);
+  var box = el("div", {"class":"calc"});
+  box.innerHTML =
+    '<h3>Initial T-high calculator</h3><p class="sub">T-high = (60 / RR) - T-low. Use the respiratory rate before transition (SWB: mandatory set RR) and an initial T-low of 0.5 s.</p>' +
+    '<div class="row"><div class="field"><label for="'+id+'rr">RR (/min)</label>' +
+    '<input type="number" id="'+id+'rr" min="1" step="1" placeholder="e.g. 26"></div>' +
+    '<div class="field"><label for="'+id+'tl">T-low (s)</label>' +
+    '<input type="number" id="'+id+'tl" min="0.1" max="1.5" step="0.05" value="0.5"><span class="hint">Initial 0.5 s (range 0.4 to 0.6)</span></div></div>' +
+    '<div class="calc-result" id="'+id+'out">Enter the respiratory rate.</div>';
+  var inp = box.querySelector("#"+id+"rr"), tl = box.querySelector("#"+id+"tl"), out = box.querySelector("#"+id+"out");
+  function update(){
+    var rr = parseFloat(inp.value), low = parseFloat(tl.value);
+    if(!rr || rr <= 0){ out.textContent = "Enter the respiratory rate."; return; }
+    if(isNaN(low) || low < 0){ out.textContent = "Enter a valid T-low."; return; }
+    var t = (60 / rr) - low;
+    if(t <= 0){ out.innerHTML = '<span class="warn">Result is zero or negative. Check the RR and T-low entered and seek senior advice.</span>'; return; }
+    out.innerHTML = 'T-high: <span class="big">' + t.toFixed(1) + ' s</span><br>Cycle time at this RR: ' + (60/rr).toFixed(1) + ' s' +
+      (t < 1.5 ? '<br><span class="warn">Below the 1.5 s minimum T-high. Check the inputs and seek senior advice.</span>' : t < 4 ? '<br>A T-high below 4 s is often needed initially to keep minute ventilation.' : '');
+  }
+  inp.addEventListener("input", update); tl.addEventListener("input", update);
+  return box;
+}
+
+var PBW = null, patSex = "", patHt = "";
+
+function expand(t){
+  return String(t).replace(/\[\[vt:(\d*):(\d*)\]\]/g, function(m, lo, hi){
+    if(!PBW) return "";
+    var l = lo ? Math.round(PBW * lo) : null, hh = hi ? Math.round(PBW * hi) : null, s;
+    if(l !== null && hh !== null) s = l + " to below " + hh + " mL";
+    else if(l !== null) s = l + " mL or more";
+    else s = "below " + hh + " mL";
+    return ' <strong class="mlv">(' + s + ')</strong>';
+  });
+}
+function hasVtToken(s){ return JSON.stringify(s).indexOf("[[vt:") >= 0; }
+
+function buildVtCalc(){
+  var id = "c" + (++calcCounter);
+  var box = el("div", {"class":"calc patient"});
+  box.innerHTML =
+    '<h3>This patient: tidal volume targets</h3><p class="sub">Enter sex and height once. Predicted body weight and every Vt threshold in mL are then shown in the questions below. Or enter PBW directly.</p>' +
+    '<div class="row">' +
+      '<div class="field"><label for="'+id+'sex">Sex</label><select id="'+id+'sex"><option value="">Select</option><option value="m">Male</option><option value="f">Female</option></select></div>' +
+      '<div class="field"><label for="'+id+'ht">Height (cm)</label><input type="number" id="'+id+'ht" min="100" max="230" step="1" placeholder="e.g. 175"></div>' +
+      '<div class="field"><label for="'+id+'pbw">PBW (kg)</label><input type="number" id="'+id+'pbw" min="20" max="120" step="0.1" placeholder="or enter directly"><span class="hint">Auto-filled from height and sex</span></div>' +
+    '</div>' +
+    '<div class="row"><div class="field"><label for="'+id+'vt">Measured Vt (mL), optional</label><input type="number" id="'+id+'vt" min="0" step="10" placeholder="release breath Vt"></div></div>' +
+    '<div class="calc-result" id="'+id+'out">Enter height and sex, or PBW.</div>';
+  var sex = box.querySelector("#"+id+"sex"), ht = box.querySelector("#"+id+"ht"),
+      pbwI = box.querySelector("#"+id+"pbw"), vtI = box.querySelector("#"+id+"vt"), out = box.querySelector("#"+id+"out");
+  sex.value = patSex; ht.value = patHt; pbwI.value = PBW ? PBW.toFixed(1) : "";
+  function render(){
+    if(!PBW){ out.textContent = "Enter height and sex, or PBW."; return; }
+    var html = 'PBW <span class="big">' + PBW.toFixed(1) + ' kg</span><br>' +
+      'Target Vt (4 to below 10 mL/kg): <strong>' + Math.round(PBW*4) + ' to below ' + Math.round(PBW*10) + ' mL</strong><br>' +
+      'Below 4 mL/kg: below ' + Math.round(PBW*4) + ' mL &middot; Below 3 mL/kg: below ' + Math.round(PBW*3) + ' mL &middot; 10 mL/kg or more: ' + Math.round(PBW*10) + ' mL or more';
+    var vt = parseFloat(vtI.value);
+    if(vt > 0){
+      var perKg = vt / PBW;
+      html += '<br>Measured Vt: <strong>' + perKg.toFixed(1) + ' mL/kg</strong> (' +
+        (perKg < 3 ? 'below 3 mL/kg' : perKg < 4 ? 'between 3 and 4 mL/kg, below target' : perKg < 10 ? 'within target' : '10 mL/kg or above, above target') + ')';
+    }
+    out.innerHTML = html;
+  }
+  function setPbw(v){
+    var nv = (v > 0) ? v : null;
+    var changed = nv !== PBW;
+    PBW = nv;
+    render();
+    if(changed) onPbwChange();
+  }
+  function fromHeight(){
+    patSex = sex.value; patHt = ht.value;
+    var hgt = parseFloat(ht.value);
+    if(hgt > 0 && patSex){
+      var pbw = (patSex === "m" ? 50 : 45.5) + 0.91 * (hgt - 152.4);
+      pbwI.value = pbw > 0 ? pbw.toFixed(1) : "";
+      setPbw(pbw > 0 ? Math.round(pbw * 10) / 10 : null);
+    } else { render(); }
+  }
+  sex.addEventListener("change", fromHeight);
+  ht.addEventListener("input", fromHeight);
+  pbwI.addEventListener("input", function(){ setPbw(parseFloat(pbwI.value)); });
+  vtI.addEventListener("input", render);
+  render();
+  return box;
+}
+
+function buildCalc(kind){ return kind === "thigh" ? buildThighCalc() : buildVtCalc(); }
+
+/* ---------- App state and rendering ---------- */
+var cur = null, stepKey = null, hist = [];
+function onPbwChange(){ if(cur && P[cur].steps[stepKey] && hasVtToken(P[cur].steps[stepKey])) renderStep(true); }
+
+function $(id){ return document.getElementById(id); }
+
+function renderHome(){
+  var list = $("protocolList"); list.innerHTML = "";
+  Object.keys(P).forEach(function(k, i){
+    var p = P[k];
+    var card = el("div", {"class":"card protocol-card"});
+    card.innerHTML =
+      '<div class="info">' + (p.tag ? '<span class="badge ' + p.badge + '">' + p.tag + '</span>' : '') +
+      '<h2>' + (i+1) + '. ' + p.title + '</h2><p>' + p.blurb + '</p></div>';
+    var b = el("button", {type:"button"}, "Open &rarr;");
+    b.addEventListener("click", function(){ openProtocol(k); });
+    card.appendChild(b);
+    list.appendChild(card);
+  });
+  renderHomeCalcs();
+}
+function renderHomeCalcs(){
+  var hc = $("homeCalcs"); hc.innerHTML = "";
+  hc.appendChild(buildThighCalc());
+  hc.appendChild(buildVtCalc());
+}
+
+function showHome(){
+  cur = null; renderHomeCalcs();
+  $("protocolView").classList.add("hidden");
+  $("homeView").classList.remove("hidden");
+  window.scrollTo(0,0);
+}
+
+function openProtocol(k){
+  cur = k; stepKey = P[k].start; hist = [];
+  $("homeView").classList.add("hidden");
+  $("protocolView").classList.remove("hidden");
+  var pb = $("patientBox"); pb.innerHTML = "";
+  if(P[k].vt){ pb.appendChild(buildVtCalc()); pb.classList.remove("hidden"); } else { pb.classList.add("hidden"); }
+  renderStep();
+  window.scrollTo(0,0);
+}
+
+function choose(c){
+  var s = P[cur].steps[stepKey];
+  if(c.sw){ openProtocol(c.sw); return; }
+  hist.push({key: stepKey, q: expand(s.text), a: expand(c.t)});
+  stepKey = c.n;
+  renderStep();
+}
+
+function stepBack(){
+  if(!hist.length) return;
+  stepKey = hist.pop().key;
+  renderStep();
+}
+
+function restart(){
+  stepKey = P[cur].start; hist = [];
+  renderStep();
+}
+
+function stripTags(h){ var d = document.createElement("div"); d.innerHTML = h; return d.textContent; }
+
+function renderStep(noScroll){
+  var proto = P[cur], s = proto.steps[stepKey];
+  $("stepBanner").textContent = proto.title + " - Step " + (hist.length + 1);
+  var area = $("stepArea"); area.innerHTML = "";
+
+  var card = el("div", {"class":"card " + s.type});
+  card.appendChild(el("span", {"class":"step-label"}, s.label));
+  card.appendChild(el("p", {"class":"step-text"}, expand(s.text)));
+  if(s.goals) card.appendChild(el("div", {"class":"goals"}, expand(s.goals)));
+  if(s.details) card.appendChild(el("div", {"class":"step-details"}, expand(s.details)));
+  if(hasVtToken(s) && !PBW) card.appendChild(el("div", {"class":"vt-note"}, "Enter this patient's sex and height above to see these Vt values in mL."));
+  if(s.calc) card.appendChild(buildCalc(s.calc));
+  if(s.ref || s.local){
+    var rf = el("div", {"class":"ref"});
+    rf.innerHTML = (s.local ? '<span class="badge amber">SWB local step</span> ' : '') + (s.ref || "");
+    card.appendChild(rf);
+  }
+
+  if(s.choices && s.choices.length){
+    var row = el("div", {"class": s.type === "decision" ? "yn-toggle" : "btn-row"});
+    s.choices.forEach(function(c){
+      var b = el("button", {type:"button"}, expand(c.t) + (s.type === "decision" ? "" : " &rarr;"));
+      b.addEventListener("click", function(){ choose(c); });
+      row.appendChild(b);
+    });
+    card.appendChild(row);
+  } else {
+    var row2 = el("div", {"class":"btn-row"});
+    if(s.next){
+      var nb = el("button", {type:"button"}, s.nextText + " &rarr;");
+      nb.addEventListener("click", function(){ openProtocol(s.next); });
+      row2.appendChild(nb);
+    }
+    var rb = el("button", {type:"button", "class":"secondary"}, "Start this protocol again");
+    rb.addEventListener("click", restart);
+    row2.appendChild(rb);
+    card.appendChild(row2);
+  }
+  area.appendChild(card);
+
+  $("stepBack").disabled = hist.length === 0;
+
+  var pc = $("pathCard"), pl = $("pathList"); pl.innerHTML = "";
+  if(hist.length){
+    pc.classList.remove("hidden");
+    hist.forEach(function(h){
+      var li = el("li"); li.innerHTML = stripTags(h.q) + " &rarr; <strong>" + stripTags(h.a) + "</strong>";
+      pl.appendChild(li);
+    });
+  } else { pc.classList.add("hidden"); }
+  if(!noScroll) card.scrollIntoView({behavior:"smooth", block:"nearest"});
+}
+
+$("backAll").addEventListener("click", showHome);
+$("stepBack").addEventListener("click", stepBack);
+$("restartBtn").addEventListener("click", restart);
+renderHome();
+</script>
+
+</body>
+</html>
